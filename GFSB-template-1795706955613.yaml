@@ -1,0 +1,915 @@
+---
+Metadata:
+  AWSToolsMetrics:
+    IaC_Generator: "arn:aws:cloudformation:eu-west-2:869762584652:generatedTemplate/4c0b6f2c-f0cb-449c-bf48-72855a845a0d"
+Parameters:
+  KeyName:
+    Default: "dhr-1963"
+    Type: "String"
+    Description: "Name of an existing EC2 KeyPair to enable SSH access"
+  KeyName2:
+    Default: "mohamed's2"
+    Type: "String"
+    Description: "Name of an existing EC2 KeyPair to enable SSH access"
+  KeyName3:
+    Default: "unigib-master"
+    Type: "String"
+    Description: "Name of an existing EC2 KeyPair to enable SSH access"
+  KeyName4:
+    Default: "mohamed's2"
+    Type: "String"
+    Description: "Name of an existing EC2 KeyPair to enable SSH access"
+  KeyName5:
+    Default: "aran"
+    Type: "String"
+    Description: "Name of an existing EC2 KeyPair to enable SSH access"
+  KeyName6:
+    Default: "vikaa"
+    Type: "String"
+    Description: "Name of an existing EC2 KeyPair to enable SSH access"
+Resources:
+  EC2InstanceQ4:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Instance"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tenancy: "default"
+      PrivateIpAddress: "172.31.13.67"
+      MetadataOptions:
+        HttpPutResponseHopLimit: 2
+        HttpProtocolIpv6: "disabled"
+        HttpTokens: "required"
+        InstanceMetadataTags: "disabled"
+        HttpEndpoint: "enabled"
+      InstanceInitiatedShutdownBehavior: "stop"
+      BlockDeviceMappings:
+      - Ebs:
+          SnapshotId: "snap-08a5b1ca6777e7e62"
+          VolumeType: "gp3"
+          Iops: 3000
+          VolumeSize: 8
+          Encrypted: false
+          DeleteOnTermination: true
+        DeviceName: "/dev/xvda"
+      PrivateDnsNameOptions:
+        EnableResourceNameDnsARecord: true
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      SecurityGroupIds:
+      - "sg-00d850291307b7bb2"
+      EbsOptimized: true
+      DisableApiTermination: false
+      SourceDestCheck: true
+      PlacementGroupName: ""
+      NetworkInterfaces:
+      - Ipv6Addresses: []
+        SecondaryPrivateIpAddressCount: 0
+        NetworkInterfaceId: "eni-0badd3be8420fd583"
+        DeviceIndex: "0"
+      ImageId: "ami-0506d85c3cdb18989"
+      InstanceType: "t3.micro"
+      Monitoring: false
+      Tags:
+      - Value: "Amine's"
+        Key: "Name"
+      CreditSpecification:
+        CPUCredits: "unlimited"
+  EC2VolumeJc:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Volume"
+    DeletionPolicy: "Retain"
+    Properties:
+      MultiAttachEnabled: false
+      SnapshotId: "snap-066c7a2d0f8270703"
+      VolumeType: "gp3"
+      Encrypted: false
+      Size: 30
+      AutoEnableIO: true
+      AvailabilityZoneId: "euw2-az1"
+      AvailabilityZone: "eu-west-2c"
+      Throughput: 125
+      Iops: 3000
+      Tags: []
+  EC2SecurityGroupEa:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "launch-wizard-9 created 2026-09-29T13:22:56.413Z"
+      GroupName: "launch-wizard-9"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 80
+        ToPort: 80
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 8000
+        ToPort: 8000
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 22
+        ToPort: 22
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 443
+        ToPort: 443
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2SecurityGroupY7:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "launch-wizard-8 created 2026-09-29T13:19:21.601Z"
+      GroupName: "launch-wizard-8"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 80
+        ToPort: 80
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 8080
+        ToPort: 8080
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 22
+        ToPort: 22
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 443
+        ToPort: 443
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2VolumeAttachmentFu:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VolumeAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      VolumeId: "vol-0dc66c7903f6e1247"
+      InstanceId: "i-0bde4fb8235050bb7"
+      Device: "/dev/xvda"
+      EbsCardIndex: 0
+  EC2Subnet:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: true
+      EnableDns64: false
+      VpcId: "vpc-071194be490a6a5ea"
+      AvailabilityZoneId: "euw2-az1"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      AvailabilityZone: "eu-west-2c"
+      CidrBlock: "172.31.0.0/20"
+      Ipv6Native: false
+      Tags: []
+  EC2SecurityGroup:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to instances to securely connect\
+        \ to database-1. Modification could lead to connection loss."
+      GroupName: "ec2-rds-1"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 0
+        ToPort: 65535
+      SecurityGroupEgress:
+      - IpProtocol: "tcp"
+        DestinationSecurityGroupId: "sg-066e5197fb0aadbfb"
+        Description: "Rule to allow connections to database-1 from any instances this\
+          \ security group is attached to"
+        FromPort: 3306
+        ToPort: 3306
+  EC2SecurityGroupOn:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to instances to securely connect\
+        \ to database-2. Modification could lead to connection loss."
+      GroupName: "ec2-rds-4"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupEgress:
+      - IpProtocol: "tcp"
+        DestinationSecurityGroupId: "sg-0d9650ca46d6c394f"
+        Description: "Rule to allow connections to database-2 from any instances this\
+          \ security group is attached to"
+        FromPort: 3306
+        ToPort: 3306
+  EC2VolumeAttachmentTF:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VolumeAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      VolumeId: "vol-07491f50d09734b3b"
+      InstanceId: "i-0f3cce3928d79d237"
+      Device: "/dev/xvda"
+      EbsCardIndex: 0
+  EC2VolumeAttachmentOe:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VolumeAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      VolumeId: "vol-0d1fce348ac54fc35"
+      InstanceId: "i-025ae19fa588729c2"
+      Device: "/dev/xvda"
+      EbsCardIndex: 0
+  EC2VolumeAF:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Volume"
+    DeletionPolicy: "Retain"
+    Properties:
+      MultiAttachEnabled: false
+      SnapshotId: "snap-08a5b1ca6777e7e62"
+      VolumeType: "gp3"
+      Encrypted: false
+      Size: 8
+      AutoEnableIO: true
+      AvailabilityZoneId: "euw2-az1"
+      AvailabilityZone: "eu-west-2c"
+      Throughput: 125
+      Iops: 3000
+      Tags: []
+  EC2SecurityGroupOt:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to instances to securely connect\
+        \ to database-1. Modification could lead to connection loss."
+      GroupName: "ec2-rds-3"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupEgress:
+      - IpProtocol: "tcp"
+        DestinationSecurityGroupId: "sg-0dfbd626cd3a710d0"
+        Description: "Rule to allow connections to database-1 from any instances this\
+          \ security group is attached to"
+        FromPort: 3306
+        ToPort: 3306
+  EC2InstanceUI:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Instance"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tenancy: "default"
+      PrivateIpAddress: "172.31.10.101"
+      MetadataOptions:
+        HttpPutResponseHopLimit: 2
+        HttpProtocolIpv6: "disabled"
+        HttpTokens: "required"
+        InstanceMetadataTags: "disabled"
+        HttpEndpoint: "enabled"
+      InstanceInitiatedShutdownBehavior: "stop"
+      BlockDeviceMappings:
+      - Ebs:
+          SnapshotId: "snap-066c7a2d0f8270703"
+          VolumeType: "gp3"
+          Iops: 3000
+          VolumeSize: 30
+          Encrypted: false
+          DeleteOnTermination: true
+        DeviceName: "/dev/sda1"
+      PrivateDnsNameOptions:
+        EnableResourceNameDnsARecord: true
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      SecurityGroupIds:
+      - "sg-03d5bc36a2a776b57"
+      EbsOptimized: true
+      DisableApiTermination: false
+      SourceDestCheck: true
+      PlacementGroupName: ""
+      NetworkInterfaces:
+      - Ipv6Addresses: []
+        SecondaryPrivateIpAddressCount: 0
+        NetworkInterfaceId: "eni-075da1a32cb4b734c"
+        DeviceIndex: "0"
+      ImageId: "ami-0a962366cd0ca6b5e"
+      InstanceType: "t3.micro"
+      Monitoring: false
+      Tags:
+      - Value: "banana"
+        Key: "Name"
+      CreditSpecification:
+        CPUCredits: "unlimited"
+  EC2VolumeAttachment:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VolumeAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      VolumeId: "vol-05b4c34336000081a"
+      InstanceId: "i-0c2d0e1803240651c"
+      Device: "/dev/sda1"
+      EbsCardIndex: 0
+  EC2SecurityGroupPZ:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "launch-wizard-5 created 2026-09-24T13:45:35.288Z"
+      GroupName: "launch-wizard-5"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 80
+        ToPort: 80
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 22
+        ToPort: 22
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 443
+        ToPort: 443
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2NetworkInterfaceXv:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkInterface"
+    DeletionPolicy: "Retain"
+    Properties:
+      SourceDestCheck: true
+      Description: ""
+      PrivateIpAddresses:
+      - PrivateIpAddress: "172.31.10.101"
+        Primary: true
+      Ipv6PrefixCount: 0
+      Ipv4Prefixes: []
+      Ipv4PrefixCount: 0
+      EnablePrimaryIpv6: false
+      GroupSet:
+      - "sg-03d5bc36a2a776b57"
+      Ipv6Prefixes: []
+      SubnetId: "subnet-0f0777db01f7ae858"
+      Tags: []
+  EC2VolumeAttachmentIm:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VolumeAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      VolumeId: "vol-0aadc4c43722a80d0"
+      InstanceId: "i-043871113ab714ea6"
+      Device: "/dev/sda1"
+      EbsCardIndex: 0
+  EC2VolumeH6:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Volume"
+    DeletionPolicy: "Retain"
+    Properties:
+      MultiAttachEnabled: false
+      SnapshotId: "snap-08a5b1ca6777e7e62"
+      VolumeType: "gp3"
+      Encrypted: false
+      Size: 8
+      AutoEnableIO: true
+      AvailabilityZoneId: "euw2-az1"
+      AvailabilityZone: "eu-west-2c"
+      Throughput: 125
+      Iops: 3000
+      Tags: []
+  EC2SecurityGroupDW:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to instances to securely connect\
+        \ to database-1. Modification could lead to connection loss."
+      GroupName: "ec2-rds-2"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupEgress:
+      - IpProtocol: "tcp"
+        DestinationSecurityGroupId: "sg-09c57e88f734de7ba"
+        Description: "Rule to allow connections to database-1 from any instances this\
+          \ security group is attached to"
+        FromPort: 3306
+        ToPort: 3306
+  EC2Instance:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Instance"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tenancy: "default"
+      PrivateIpAddress: "172.31.1.210"
+      MetadataOptions:
+        HttpPutResponseHopLimit: 2
+        HttpProtocolIpv6: "disabled"
+        HttpTokens: "required"
+        InstanceMetadataTags: "disabled"
+        HttpEndpoint: "enabled"
+      InstanceInitiatedShutdownBehavior: "stop"
+      BlockDeviceMappings:
+      - Ebs:
+          SnapshotId: "snap-08a5b1ca6777e7e62"
+          VolumeType: "gp3"
+          Iops: 3000
+          VolumeSize: 8
+          Encrypted: false
+          DeleteOnTermination: true
+        DeviceName: "/dev/xvda"
+      PrivateDnsNameOptions:
+        EnableResourceNameDnsARecord: true
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      SecurityGroupIds:
+      - "sg-01c35b77c56eb9a1e"
+      EbsOptimized: true
+      DisableApiTermination: false
+      SourceDestCheck: true
+      PlacementGroupName: ""
+      NetworkInterfaces:
+      - Ipv6Addresses: []
+        SecondaryPrivateIpAddressCount: 0
+        NetworkInterfaceId: "eni-087f8f1ff6f20c442"
+        DeviceIndex: "0"
+      ImageId: "ami-0506d85c3cdb18989"
+      InstanceType: "t3.micro"
+      Monitoring: false
+      Tags:
+      - Value: "aran"
+        Key: "Name"
+      CreditSpecification:
+        CPUCredits: "unlimited"
+  EC2NetworkInterfaceDi:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkInterface"
+    DeletionPolicy: "Retain"
+    Properties:
+      SourceDestCheck: true
+      Description: ""
+      PrivateIpAddresses:
+      - PrivateIpAddress: "172.31.1.210"
+        Primary: true
+      Ipv6PrefixCount: 0
+      Ipv4Prefixes: []
+      Ipv4PrefixCount: 0
+      EnablePrimaryIpv6: false
+      GroupSet:
+      - "sg-01c35b77c56eb9a1e"
+      Ipv6Prefixes: []
+      SubnetId: "subnet-0f0777db01f7ae858"
+      Tags: []
+  EC2InstanceP3:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Instance"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tenancy: "default"
+      PrivateIpAddress: "172.31.6.102"
+      MetadataOptions:
+        HttpPutResponseHopLimit: 2
+        HttpProtocolIpv6: "disabled"
+        HttpTokens: "required"
+        InstanceMetadataTags: "disabled"
+        HttpEndpoint: "enabled"
+      InstanceInitiatedShutdownBehavior: "stop"
+      BlockDeviceMappings:
+      - Ebs:
+          SnapshotId: "snap-08a5b1ca6777e7e62"
+          VolumeType: "gp3"
+          Iops: 3000
+          VolumeSize: 8
+          Encrypted: false
+          DeleteOnTermination: true
+        DeviceName: "/dev/xvda"
+      PrivateDnsNameOptions:
+        EnableResourceNameDnsARecord: true
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      SecurityGroupIds:
+      - "sg-0de9ba9d1e619aa55"
+      EbsOptimized: true
+      DisableApiTermination: false
+      SourceDestCheck: true
+      PlacementGroupName: ""
+      NetworkInterfaces:
+      - Ipv6Addresses: []
+        SecondaryPrivateIpAddressCount: 0
+        NetworkInterfaceId: "eni-08f60b907f32fffeb"
+        DeviceIndex: "0"
+      ImageId: "ami-0506d85c3cdb18989"
+      InstanceType: "t3.small"
+      Monitoring: false
+      Tags:
+      - Value: "gbook"
+        Key: "Name"
+      CreditSpecification:
+        CPUCredits: "unlimited"
+  EC2Volume:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Volume"
+    DeletionPolicy: "Retain"
+    Properties:
+      MultiAttachEnabled: false
+      SnapshotId: "snap-0a7acb545165be571"
+      VolumeType: "gp3"
+      Encrypted: false
+      Size: 16
+      AutoEnableIO: true
+      AvailabilityZoneId: "euw2-az1"
+      AvailabilityZone: "eu-west-2c"
+      Throughput: 125
+      Iops: 3000
+      Tags: []
+  EC2SecurityGroupPn:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to database-1 to allow EC2 instances\
+        \ with specific security groups attached to connect to the database. Modification\
+        \ could lead to connection loss."
+      GroupName: "rds-ec2-2"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - IpProtocol: "tcp"
+        Description: "Rule to allow connections from EC2 instances with sg-051ed11bcfccc9f1b\
+          \ attached"
+        FromPort: 3306
+        SourceSecurityGroupId: "sg-051ed11bcfccc9f1b"
+        ToPort: 3306
+        SourceSecurityGroupOwnerId: "869762584652"
+  EC2SecurityGroupV4:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to database-1 to allow EC2 instances\
+        \ with specific security groups attached to connect to the database. Modification\
+        \ could lead to connection loss."
+      GroupName: "rds-ec2-1"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 0
+        ToPort: 65535
+  EC2SecurityGroupAC:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "launch-wizard-10 created 2026-09-29T13:23:47.959Z"
+      GroupName: "launch-wizard-10"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 80
+        ToPort: 80
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 22
+        ToPort: 22
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 443
+        ToPort: 443
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2SecurityGroupKQ:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to database-2 to allow EC2 instances\
+        \ with specific security groups attached to connect to the database. Modification\
+        \ could lead to connection loss."
+      GroupName: "rds-ec2-4"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - IpProtocol: "tcp"
+        Description: "Rule to allow connections from EC2 instances with sg-0aabcc1e0386bb984\
+          \ attached"
+        FromPort: 3306
+        SourceSecurityGroupId: "sg-0aabcc1e0386bb984"
+        ToPort: 3306
+        SourceSecurityGroupOwnerId: "869762584652"
+  EC2InstanceBx:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Instance"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tenancy: "default"
+      PrivateIpAddress: "172.31.9.85"
+      MetadataOptions:
+        HttpPutResponseHopLimit: 2
+        HttpProtocolIpv6: "disabled"
+        HttpTokens: "required"
+        InstanceMetadataTags: "disabled"
+        HttpEndpoint: "enabled"
+      InstanceInitiatedShutdownBehavior: "stop"
+      BlockDeviceMappings:
+      - Ebs:
+          SnapshotId: "snap-0a7acb545165be571"
+          VolumeType: "gp3"
+          Iops: 3000
+          VolumeSize: 16
+          Encrypted: false
+          DeleteOnTermination: true
+        DeviceName: "/dev/sda1"
+      PrivateDnsNameOptions:
+        EnableResourceNameDnsARecord: true
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      SecurityGroupIds:
+      - "sg-051ed11bcfccc9f1b"
+      - "sg-0c7066052be8af426"
+      - "sg-0c0dc664e2e8e0424"
+      - "sg-0aabcc1e0386bb984"
+      EbsOptimized: false
+      DisableApiTermination: false
+      SourceDestCheck: true
+      PlacementGroupName: ""
+      NetworkInterfaces:
+      - Ipv6Addresses: []
+        SecondaryPrivateIpAddressCount: 0
+        NetworkInterfaceId: "eni-02a83d037d9233d63"
+        DeviceIndex: "0"
+      ImageId: "ami-046c2381f11878233"
+      InstanceType: "t2.small"
+      Monitoring: false
+      Tags:
+      - Value: "unigib"
+        Key: "Name"
+      CreditSpecification:
+        CPUCredits: "standard"
+  EC2VPC:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPC"
+    DeletionPolicy: "Retain"
+    Properties:
+      CidrBlock: "172.31.0.0/16"
+      EnableDnsSupport: true
+      InstanceTenancy: "default"
+      EnableDnsHostnames: true
+      Tags: []
+  EC2VolumeO8:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Volume"
+    DeletionPolicy: "Retain"
+    Properties:
+      MultiAttachEnabled: false
+      SnapshotId: "snap-08a5b1ca6777e7e62"
+      VolumeType: "gp3"
+      Encrypted: false
+      Size: 8
+      AutoEnableIO: true
+      AvailabilityZoneId: "euw2-az1"
+      AvailabilityZone: "eu-west-2c"
+      Throughput: 125
+      Iops: 3000
+      Tags: []
+  EC2SecurityGroupYb:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "launch-wizard-11 created 2026-10-06T13:58:26.749Z"
+      GroupName: "launch-wizard-11"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 3389
+        ToPort: 3389
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2NetworkInterfaceTE:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkInterface"
+    DeletionPolicy: "Retain"
+    Properties:
+      SourceDestCheck: true
+      Description: ""
+      PrivateIpAddresses:
+      - PrivateIpAddress: "172.31.9.85"
+        Primary: true
+      Ipv6PrefixCount: 0
+      Ipv4Prefixes: []
+      Ipv4PrefixCount: 0
+      EnablePrimaryIpv6: false
+      GroupSet:
+      - "sg-051ed11bcfccc9f1b"
+      - "sg-0c7066052be8af426"
+      - "sg-0c0dc664e2e8e0424"
+      - "sg-0aabcc1e0386bb984"
+      Ipv6Prefixes: []
+      SubnetId: "subnet-0f0777db01f7ae858"
+      Tags: []
+  EC2NetworkInterface:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkInterface"
+    DeletionPolicy: "Retain"
+    Properties:
+      SourceDestCheck: true
+      Description: ""
+      PrivateIpAddresses:
+      - PrivateIpAddress: "172.31.7.165"
+        Primary: true
+      Ipv6PrefixCount: 0
+      Ipv4Prefixes: []
+      Ipv4PrefixCount: 0
+      EnablePrimaryIpv6: false
+      GroupSet:
+      - "sg-00384b3755c9d67b2"
+      - "sg-038715441cbe20437"
+      Ipv6Prefixes: []
+      SubnetId: "subnet-0f0777db01f7ae858"
+      Tags: []
+  EC2InstanceTC:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Instance"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tenancy: "default"
+      PrivateIpAddress: "172.31.7.165"
+      MetadataOptions:
+        HttpPutResponseHopLimit: 2
+        HttpProtocolIpv6: "disabled"
+        HttpTokens: "required"
+        InstanceMetadataTags: "disabled"
+        HttpEndpoint: "enabled"
+      InstanceInitiatedShutdownBehavior: "stop"
+      BlockDeviceMappings:
+      - Ebs:
+          SnapshotId: "snap-08a5b1ca6777e7e62"
+          VolumeType: "gp3"
+          Iops: 3000
+          VolumeSize: 8
+          Encrypted: false
+          DeleteOnTermination: true
+        DeviceName: "/dev/xvda"
+      PrivateDnsNameOptions:
+        EnableResourceNameDnsARecord: true
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      SecurityGroupIds:
+      - "sg-00384b3755c9d67b2"
+      - "sg-038715441cbe20437"
+      EbsOptimized: true
+      DisableApiTermination: false
+      SourceDestCheck: true
+      PlacementGroupName: ""
+      NetworkInterfaces:
+      - Ipv6Addresses: []
+        SecondaryPrivateIpAddressCount: 0
+        NetworkInterfaceId: "eni-020e466f4e34c33df"
+        DeviceIndex: "0"
+      ImageId: "ami-0506d85c3cdb18989"
+      InstanceType: "t3.micro"
+      Monitoring: false
+      Tags:
+      - Value: "GFSB"
+        Key: "Name"
+      CreditSpecification:
+        CPUCredits: "unlimited"
+  EC2NetworkInterfaceY8:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkInterface"
+    DeletionPolicy: "Retain"
+    Properties:
+      SourceDestCheck: true
+      Description: ""
+      PrivateIpAddresses:
+      - PrivateIpAddress: "172.31.6.102"
+        Primary: true
+      Ipv6PrefixCount: 0
+      Ipv4Prefixes: []
+      Ipv4PrefixCount: 0
+      EnablePrimaryIpv6: false
+      GroupSet:
+      - "sg-0de9ba9d1e619aa55"
+      Ipv6Prefixes: []
+      SubnetId: "subnet-0f0777db01f7ae858"
+      Tags: []
+  EC2NetworkInterfaceXX:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkInterface"
+    DeletionPolicy: "Retain"
+    Properties:
+      SourceDestCheck: true
+      Description: ""
+      PrivateIpAddresses:
+      - PrivateIpAddress: "172.31.13.67"
+        Primary: true
+      Ipv6PrefixCount: 0
+      Ipv4Prefixes: []
+      Ipv4PrefixCount: 0
+      EnablePrimaryIpv6: false
+      GroupSet:
+      - "sg-00d850291307b7bb2"
+      Ipv6Prefixes: []
+      SubnetId: "subnet-0f0777db01f7ae858"
+      Tags: []
+  EC2SecurityGroupDu:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "launch-wizard-3 created 2025-10-22T10:47:36.329Z"
+      GroupName: "launch-wizard-3"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 80
+        ToPort: 80
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 0
+        ToPort: 65535
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 8000
+        ToPort: 8000
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 22
+        ToPort: 22
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "udp"
+        FromPort: 0
+        ToPort: 65535
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 443
+        ToPort: 443
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 2049
+        ToPort: 2049
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 0
+        ToPort: 65535
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "udp"
+        FromPort: 0
+        ToPort: 0
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "tcp"
+        FromPort: 2049
+        ToPort: 2049
+  EC2VolumeJX:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Volume"
+    DeletionPolicy: "Retain"
+    Properties:
+      MultiAttachEnabled: false
+      SnapshotId: "snap-08a5b1ca6777e7e62"
+      VolumeType: "gp3"
+      Encrypted: false
+      Size: 8
+      AutoEnableIO: true
+      AvailabilityZoneId: "euw2-az1"
+      AvailabilityZone: "eu-west-2c"
+      Throughput: 125
+      Iops: 3000
+      Tags: []
+  EC2SecurityGroupB5:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Security group attached to database-1 to allow EC2 instances\
+        \ with specific security groups attached to connect to the database. Modification\
+        \ could lead to connection loss."
+      GroupName: "rds-ec2-3"
+      VpcId: "vpc-071194be490a6a5ea"
+      SecurityGroupIngress:
+      - IpProtocol: "tcp"
+        Description: "Rule to allow connections from EC2 instances with sg-0c7066052be8af426\
+          \ attached"
+        FromPort: 3306
+        SourceSecurityGroupId: "sg-0c7066052be8af426"
+        ToPort: 3306
+        SourceSecurityGroupOwnerId: "869762584652"
+  EC2VolumeAttachmentRx:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VolumeAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      VolumeId: "vol-0a93383d48a1555f0"
+      InstanceId: "i-059b6d46cd31701d9"
+      Device: "/dev/xvda"
+      EbsCardIndex: 0
